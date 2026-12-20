@@ -15,8 +15,8 @@ class WorkflowBase {
 }
 
 const auditMixin = {
-    execute() {
-        return ["audit", ...super.execute()];
+    audit() {
+        return "audit";
     }
 };
 
@@ -26,11 +26,12 @@ const validationMixin = {
     }
 };
 
-// A class can extend only one class, so this example composes a mixin into
-// its prototype. The mixin's method delegates through the prototype chain.
+// JavaScript classes have single class inheritance. This example composes
+// an additional behaviour into the class prototype instead of using Python's
+// C3 MRO. The inherited base method is still reached through super().
 class DataPipeline extends WorkflowBase {
     execute() {
-        return ["pipeline", ...super.execute()];
+        return ["pipeline", this.audit(), ...super.execute()];
     }
 }
 Object.assign(DataPipeline.prototype, auditMixin);
