@@ -4,7 +4,9 @@
 // The domain structure is immutable from the reporting functions' perspective.
 // Validation is separated from aggregation and presentation.
 
+#include <climits>
 #include <iomanip>
+#include <utility>
 #include <iostream>
 #include <map>
 #include <sstream>
