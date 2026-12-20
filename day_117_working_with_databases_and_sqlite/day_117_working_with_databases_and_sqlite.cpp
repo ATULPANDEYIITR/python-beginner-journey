@@ -102,24 +102,15 @@ int main() {
         projectInsert.execute();
         const int projectId = static_cast<int>(sqlite3_last_insert_rowid(database.handle()));
 
-        Statement taskInsert(database.handle(),
+        // Use a separate prepared statement for each seed row. This keeps
+        // binding state explicit and avoids reusing a completed statement.
+        Statement firstTask(database.handle(),
             "INSERT INTO tasks(project_id, title, priority) VALUES (?, ?, ?)");
-        for (const auto& item : {
-                std::pair<std::string, int>{"Learn parameterised queries", 1},
-                {"Understand transactions", 2},
-                {"Inspect query plans", 3}
-            }) {
-            taskInsert.bindInt(1, projectId);
-            taskInsert.bindText(2, item.first);
-            taskInsert.bindInt(3, item.second);
-            taskInsert.execute();
-            // Prepared statements must be reset before reusing bindings.
-            sqlite3_reset(reinterpret_cast<sqlite3_stmt*>(nullptr));
-            break;
-        }
+        firstTask.bindInt(1, projectId);
+        firstTask.bindText(2, "Learn parameterised queries");
+        firstTask.bindInt(3, 1);
+        firstTask.execute();
 
-        // Use a fresh statement for the remaining rows to keep this small
-        // demonstration explicit and avoid stale binding state.
         Statement secondTask(database.handle(),
             "INSERT INTO tasks(project_id, title, priority) VALUES (?, ?, ?)");
         secondTask.bindInt(1, projectId);
