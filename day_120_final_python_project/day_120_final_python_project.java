@@ -90,7 +90,7 @@ class Day120FinalPythonProject {
                 log.executeUpdate();
             }
             connection.commit();
-        } catch (Exception error) {
+        } catch (SQLException | RuntimeException error) {
             connection.rollback();
             throw error;
         } finally {
@@ -124,7 +124,7 @@ class Day120FinalPythonProject {
                 log.executeUpdate();
             }
             connection.commit();
-        } catch (Exception error) {
+        } catch (SQLException | RuntimeException error) {
             connection.rollback();
             throw error;
         } finally {
